@@ -1,6 +1,10 @@
-# Smart Parking - Sistema Inteligente de Estacionamiento
+# 🅿️ Smart Parking - Sistema Inteligente de Estacionamiento
 
 Módulo de Odoo 17 para gestión y monitoreo de estacionamiento inteligente con visualización en tiempo real.
+
+![Odoo Version](https://img.shields.io/badge/Odoo-17.0-blue)
+![License](https://img.shields.io/badge/License-LGPL--3-green)
+![Status](https://img.shields.io/badge/Status-Funcional-success)
 
 ## Características
 
@@ -71,10 +75,30 @@ Módulo de Odoo 17 para gestión y monitoreo de estacionamiento inteligente con 
 - **Frontend**: Odoo Web Framework, JavaScript (OWL), CSS3
 - **Visualización**: Grid CSS para layout 2D
 
-## Autor
+## 👤 Autor
 
-Smart Parking Team
+**Sago20**
+- GitHub: [@sago20](https://github.com/sago20)
+- Email: sago20@gmail.com
 
-## Licencia
+## 📝 Licencia
 
-LGPL-3
+Este proyecto está bajo la Licencia LGPL-3.
+
+## 🤝 Contribuir
+
+Las contribuciones son bienvenidas. Por favor:
+
+1. Fork el proyecto
+2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
+3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
+4. Push a la rama (`git push origin feature/AmazingFeature`)
+5. Abre un Pull Request
+
+## 📞 Soporte
+
+Si encuentras algún bug o tienes sugerencias, abre un [Issue](https://github.com/sago20/smart-parking/issues).
+
+---
+
+Hecho con ❤️ para la comunidad de Odoo
