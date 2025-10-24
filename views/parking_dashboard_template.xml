@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="dashboard_template" name="Smart Parking Dashboard">
+        <t t-call="web.layout">
+            <t t-set="head">
+                <link rel="stylesheet" href="/smart_parking/static/src/css/parking_dashboard.css"/>
+            </t>
+            <div class="container-fluid">
+                <div class="o_parking_dashboard">
+                    <!-- Header con título y botón de simulación -->
+                    <div class="row mb-3">
+                        <div class="col-md-8">
+                            <h1>🅿️ Smart Parking Dashboard</h1>
+                            <p class="text-muted">Sistema de Monitoreo de Estacionamiento en Tiempo Real</p>
+                        </div>
+                        <div class="col-md-4 text-right">
+                            <button id="btn_simulate" class="btn btn-primary btn-lg">🔄 Simular Sensores</button>
+                            <button id="btn_refresh" class="btn btn-secondary btn-lg ml-2">↻ Actualizar</button>
+                        </div>
+                    </div>
+
+                    <!-- Tarjetas de resumen -->
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <div class="card border-success">
+                                <div class="card-body text-center">
+                                    <h2 class="text-success mb-0">
+                                        <span id="available_count">-</span>
+                                    </h2>
+                                    <p class="text-muted mb-0">Disponibles</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card border-danger">
+                                <div class="card-body text-center">
+                                    <h2 class="text-danger mb-0">
+                                        <span id="occupied_count">-</span>
+                                    </h2>
+                                    <p class="text-muted mb-0">Ocupados</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card border-warning">
+                                <div class="card-body text-center">
+                                    <h2 class="text-warning mb-0">
+                                        <span id="maintenance_count">-</span>
+                                    </h2>
+                                    <p class="text-muted mb-0">Mantenimiento</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card border-info">
+                                <div class="card-body text-center">
+                                    <h2 class="text-info mb-0">
+                                        <span id="total_count">60</span>
+                                    </h2>
+                                    <p class="text-muted mb-0">Total</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visualización 2D de los pisos -->
+                    <div class="parking_floors_container">
+                        <!-- Piso 1 -->
+                        <div class="parking_floor_section mb-5">
+                            <h3 class="mb-3">
+                                <i class="fa fa-building"/> Piso 1
+                                <small class="text-muted ml-2">
+                                    <span class="badge badge-success" id="floor1_available">-</span> Disponibles
+                                    <span class="badge badge-danger ml-2" id="floor1_occupied">-</span> Ocupados
+                                </small>
+                            </h3>
+                            <div class="parking_floor_grid" id="floor_1"></div>
+                        </div>
+
+                        <!-- Piso 2 -->
+                        <div class="parking_floor_section mb-5">
+                            <h3 class="mb-3">
+                                <i class="fa fa-building"/> Piso 2
+                                <small class="text-muted ml-2">
+                                    <span class="badge badge-success" id="floor2_available">-</span> Disponibles
+                                    <span class="badge badge-danger ml-2" id="floor2_occupied">-</span> Ocupados
+                                </small>
+                            </h3>
+                            <div class="parking_floor_grid" id="floor_2"></div>
+                        </div>
+
+                        <!-- Piso 3 -->
+                        <div class="parking_floor_section mb-5">
+                            <h3 class="mb-3">
+                                <i class="fa fa-building"/> Piso 3
+                                <small class="text-muted ml-2">
+                                    <span class="badge badge-success" id="floor3_available">-</span> Disponibles
+                                    <span class="badge badge-danger ml-2" id="floor3_occupied">-</span> Ocupados
+                                </small>
+                            </h3>
+                            <div class="parking_floor_grid" id="floor_3"></div>
+                        </div>
+                    </div>
+
+                    <!-- Tabla de vehículos activos -->
+                    <div class="row mt-5">
+                        <div class="col-12">
+                            <h3 class="mb-3">
+                                <i class="fa fa-car"/> Vehículos Actualmente Estacionados
+                            </h3>
+                            <div id="vehicles_table_container">
+                                <table class="table table-striped table-hover" id="vehicles_table">
+                                    <thead class="thead-dark">
+                                        <tr>
+                                            <th>Placa</th>
+                                            <th>Piso</th>
+                                            <th>Espacio</th>
+                                            <th>Hora de Entrada</th>
+                                            <th>Tiempo Estacionado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="vehicles_table_body">
+                                        <tr>
+                                            <td colspan="5" class="text-center text-muted">Cargando...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <script type="text/javascript">
+                    //<![CDATA[
+                    odoo.define('smart_parking.dashboard_web', function(require) {
+                        'use strict';
+
+                        var ajax = require('web.ajax');
+                        var core = require('web.core');
+
+                        $(document).ready(function() {
+
+                            function loadDashboard() {
+                                // Cargar estado de espacios
+                                ajax.jsonRpc('/smart_parking/get_status', 'call', {}).then(function(data) {
+                                    renderParkingFloors(data);
+                                    updateSummary(data.summary);
+                                });
+
+                                // Cargar vehículos
+                                ajax.jsonRpc('/smart_parking/get_vehicles', 'call', {}).then(function(vehicles) {
+                                    renderVehiclesTable(vehicles);
+                                });
+                            }
+
+                            function renderParkingFloors(data) {
+                                for (var floor in data.floors) {
+                                    var floorData = data.floors[floor];
+                                    var floorContainer = document.getElementById('floor_' + floor);
+
+                                    if (!floorContainer) continue;
+
+                                    floorContainer.innerHTML = '';
+
+                                    var floorAvailable = 0;
+                                    var floorOccupied = 0;
+
+                                    floorData.forEach(function(spot) {
+                                        if (spot.state === 'available') floorAvailable++;
+                                        if (spot.state === 'occupied') floorOccupied++;
+
+                                        var spotDiv = document.createElement('div');
+                                        spotDiv.className = 'parking_spot ' + spot.state;
+                                        spotDiv.setAttribute('data-spot-id', spot.id);
+
+                                        var icon = document.createElement('div');
+                                        icon.className = 'car_icon';
+                                        icon.innerHTML = spot.state === 'occupied' ? '🚗' : '🅿️';
+
+                                        var number = document.createElement('div');
+                                        number.className = 'spot_number';
+                                        number.textContent = spot.spot_number;
+
+                                        var state = document.createElement('div');
+                                        state.className = 'spot_state';
+                                        var stateText = {
+                                            'available': 'Libre',
+                                            'occupied': 'Ocupado',
+                                            'maintenance': 'Mant.'
+                                        };
+                                        state.textContent = stateText[spot.state] || spot.state;
+
+                                        var info = document.createElement('div');
+                                        info.className = 'spot_info';
+                                        var infoText = spot.name + '<br>' + spot.sensor_id;
+                                        if (spot.vehicle) {
+                                            infoText += '<br>Placa: ' + spot.vehicle.license_plate;
+                                            infoText += '<br>Tiempo: ' + spot.vehicle.parked_time;
+                                        }
+                                        info.innerHTML = infoText;
+
+                                        spotDiv.appendChild(icon);
+                                        spotDiv.appendChild(number);
+                                        spotDiv.appendChild(state);
+                                        spotDiv.appendChild(info);
+
+                                        floorContainer.appendChild(spotDiv);
+                                    });
+
+                                    var availableBadge = document.getElementById('floor' + floor + '_available');
+                                    var occupiedBadge = document.getElementById('floor' + floor + '_occupied');
+                                    if (availableBadge) availableBadge.textContent = floorAvailable;
+                                    if (occupiedBadge) occupiedBadge.textContent = floorOccupied;
+                                }
+                            }
+
+                            function updateSummary(summary) {
+                                $('#available_count').text(summary.available || 0);
+                                $('#occupied_count').text(summary.occupied || 0);
+                                $('#maintenance_count').text(summary.maintenance || 0);
+                                $('#total_count').text(summary.total || 0);
+                            }
+
+                            function renderVehiclesTable(vehicles) {
+                                var tbody = $('#vehicles_table_body');
+                                tbody.empty();
+
+                                if (vehicles.length === 0) {
+                                    tbody.html('<tr><td colspan="5" class="text-center text-muted">No hay vehículos estacionados</td></tr>');
+                                    return;
+                                }
+
+                                vehicles.forEach(function(vehicle) {
+                                    var row = $('<tr>').html(
+                                        '<td><strong>' + vehicle.license_plate + '</strong></td>' +
+                                        '<td>Piso ' + vehicle.floor + '</td>' +
+                                        '<td>' + vehicle.spot_number + '</td>' +
+                                        '<td>' + vehicle.entry_time + '</td>' +
+                                        '<td><span class="badge badge-info">' + vehicle.parked_duration + '</span></td>'
+                                    );
+                                    tbody.append(row);
+                                });
+                            }
+
+                            // Botón simular
+                            $('#btn_simulate').click(function() {
+                                $(this).prop('disabled', true).text('Simulando...');
+                                ajax.jsonRpc('/smart_parking/simulate', 'call', {}).then(function() {
+                                    setTimeout(function() {
+                                        loadDashboard();
+                                        $('#btn_simulate').prop('disabled', false).html('🔄 Simular Sensores');
+                                    }, 1000);
+                                });
+                            });
+
+                            // Botón refresh
+                            $('#btn_refresh').click(function() {
+                                loadDashboard();
+                            });
+
+                            // Cargar inicial
+                            loadDashboard();
+
+                            // Auto-refresh cada 30 segundos
+                            setInterval(loadDashboard, 30000);
+                        });
+                    });
+                    //]]>
+                </script>
+            </div>
+        </t>
+    </template>
+</odoo>

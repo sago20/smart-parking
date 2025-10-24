@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Menú principal -->
+    <menuitem id="menu_smart_parking_root"
+              name="Smart Parking"
+              sequence="10"
+              web_icon="smart_parking,static/description/icon.png"/>
+
+    <!-- Dashboard -->
+    <menuitem id="menu_parking_dashboard"
+              name="Dashboard"
+              parent="menu_smart_parking_root"
+              action="action_parking_dashboard"
+              sequence="1"/>
+
+    <!-- Espacios de Estacionamiento -->
+    <menuitem id="menu_parking_spot"
+              name="Espacios"
+              parent="menu_smart_parking_root"
+              action="action_parking_spot"
+              sequence="10"/>
+
+    <!-- Vehículos -->
+    <menuitem id="menu_parking_vehicle"
+              name="Vehículos"
+              parent="menu_smart_parking_root"
+              sequence="20"/>
+
+    <menuitem id="menu_parking_vehicle_active"
+              name="Activos"
+              parent="menu_parking_vehicle"
+              action="action_parking_vehicle_active"
+              sequence="1"/>
+
+    <menuitem id="menu_parking_vehicle_all"
+              name="Historial"
+              parent="menu_parking_vehicle"
+              action="action_parking_vehicle"
+              sequence="2"/>
+
+    <!-- Configuración -->
+    <menuitem id="menu_parking_config"
+              name="Configuración"
+              parent="menu_smart_parking_root"
+              sequence="30"/>
+
+    <menuitem id="menu_parking_initialize"
+              name="Inicializar Datos Demo"
+              parent="menu_parking_config"
+              action="action_server_initialize_demo"
+              sequence="1"/>
+
+    <menuitem id="menu_parking_simulate"
+              name="Simular Sensores"
+              parent="menu_parking_config"
+              action="action_server_simulate_sensors"
+              sequence="2"/>
+
+</odoo>

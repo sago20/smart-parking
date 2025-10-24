@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Vista de lista de vehículos -->
+    <record id="view_parking_vehicle_tree" model="ir.ui.view">
+        <field name="name">parking.vehicle.tree</field>
+        <field name="model">parking.vehicle</field>
+        <field name="arch" type="xml">
+            <tree string="Vehículos Estacionados" decoration-success="is_parked==True" decoration-muted="is_parked==False">
+                <field name="license_plate"/>
+                <field name="parking_spot_id"/>
+                <field name="floor"/>
+                <field name="spot_number"/>
+                <field name="entry_time"/>
+                <field name="exit_time"/>
+                <field name="parked_duration"/>
+                <field name="is_parked" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vista de formulario de vehículos -->
+    <record id="view_parking_vehicle_form" model="ir.ui.view">
+        <field name="name">parking.vehicle.form</field>
+        <field name="model">parking.vehicle</field>
+        <field name="arch" type="xml">
+            <form string="Vehículo Estacionado">
+                <header>
+                    <field name="is_parked" widget="boolean_button" options="{'terminology': {'string_true': 'Actualmente Estacionado', 'string_false': 'Ya Salió'}}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="license_plate" placeholder="Placa del Vehículo"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Información del Estacionamiento">
+                            <field name="parking_spot_id"/>
+                            <field name="floor"/>
+                            <field name="spot_number"/>
+                        </group>
+                        <group string="Tiempos">
+                            <field name="entry_time"/>
+                            <field name="exit_time"/>
+                            <field name="parked_duration"/>
+                            <field name="parked_hours" widget="float_time"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista Kanban de vehículos activos -->
+    <record id="view_parking_vehicle_kanban" model="ir.ui.view">
+        <field name="name">parking.vehicle.kanban</field>
+        <field name="model">parking.vehicle</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <field name="license_plate"/>
+                <field name="parking_spot_id"/>
+                <field name="entry_time"/>
+                <field name="parked_duration"/>
+                <field name="is_parked"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_card oe_kanban_global_click #{record.is_parked.raw_value ? 'oe_kanban_color_5' : 'oe_kanban_color_9'}">
+                            <div class="o_kanban_card_header">
+                                <div class="o_kanban_card_header_title">
+                                    <div class="o_primary">
+                                        <i class="fa fa-car"/> <strong><field name="license_plate"/></strong>
+                                    </div>
+                                    <div class="o_secondary">
+                                        <i class="fa fa-map-marker"/> <field name="parking_spot_id"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="o_kanban_card_content">
+                                <div class="row">
+                                    <div class="col-12">
+                                        <i class="fa fa-clock-o"/> <field name="parked_duration"/>
+                                    </div>
+                                    <div class="col-12 mt-2">
+                                        <small class="text-muted">Entrada: <field name="entry_time"/></small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Acción de ventana para vehículos -->
+    <record id="action_parking_vehicle" model="ir.actions.act_window">
+        <field name="name">Vehículos Estacionados</field>
+        <field name="res_model">parking.vehicle</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No hay vehículos registrados
+            </p>
+        </field>
+    </record>
+
+    <!-- Acción para vehículos actualmente estacionados -->
+    <record id="action_parking_vehicle_active" model="ir.actions.act_window">
+        <field name="name">Vehículos Activos</field>
+        <field name="res_model">parking.vehicle</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="domain">[('exit_time', '=', False)]</field>
+        <field name="context">{}</field>
+    </record>
+
+</odoo>

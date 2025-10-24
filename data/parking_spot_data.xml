@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <!-- PISO 1 - 20 espacios -->
+        <record id="parking_spot_1_01" model="parking.spot">
+            <field name="floor">1</field>
+            <field name="spot_number">1</field>
+            <field name="position_x">1</field>
+            <field name="position_y">1</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_1_02" model="parking.spot">
+            <field name="floor">1</field>
+            <field name="spot_number">2</field>
+            <field name="position_x">2</field>
+            <field name="position_y">1</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_1_03" model="parking.spot">
+            <field name="floor">1</field>
+            <field name="spot_number">3</field>
+            <field name="position_x">3</field>
+            <field name="position_y">1</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_1_04" model="parking.spot">
+            <field name="floor">1</field>
+            <field name="spot_number">4</field>
+            <field name="position_x">4</field>
+            <field name="position_y">1</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_1_05" model="parking.spot">
+            <field name="floor">1</field>
+            <field name="spot_number">5</field>
+            <field name="position_x">5</field>
+            <field name="position_y">1</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_1_06" model="parking.spot">
+            <field name="floor">1</field>
+            <field name="spot_number">6</field>
+            <field name="position_x">1</field>
+            <field name="position_y">2</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_1_07" model="parking.spot">
+            <field name="floor">1</field>
+            <field name="spot_number">7</field>
+            <field name="position_x">2</field>
+            <field name="position_y">2</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_1_08" model="parking.spot">
+            <field name="floor">1</field>
+            <field name="spot_number">8</field>
+            <field name="position_x">3</field>
+            <field name="position_y">2</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_1_09" model="parking.spot">
+            <field name="floor">1</field>
+            <field name="spot_number">9</field>
+            <field name="position_x">4</field>
+            <field name="position_y">2</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_1_10" model="parking.spot">
+            <field name="floor">1</field>
+            <field name="spot_number">10</field>
+            <field name="position_x">5</field>
+            <field name="position_y">2</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_1_11" model="parking.spot">
+            <field name="floor">1</field>
+            <field name="spot_number">11</field>
+            <field name="position_x">1</field>
+            <field name="position_y">3</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_1_12" model="parking.spot">
+            <field name="floor">1</field>
+            <field name="spot_number">12</field>
+            <field name="position_x">2</field>
+            <field name="position_y">3</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_1_13" model="parking.spot">
+            <field name="floor">1</field>
+            <field name="spot_number">13</field>
+            <field name="position_x">3</field>
+            <field name="position_y">3</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_1_14" model="parking.spot">
+            <field name="floor">1</field>
+            <field name="spot_number">14</field>
+            <field name="position_x">4</field>
+            <field name="position_y">3</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_1_15" model="parking.spot">
+            <field name="floor">1</field>
+            <field name="spot_number">15</field>
+            <field name="position_x">5</field>
+            <field name="position_y">3</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_1_16" model="parking.spot">
+            <field name="floor">1</field>
+            <field name="spot_number">16</field>
+            <field name="position_x">1</field>
+            <field name="position_y">4</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_1_17" model="parking.spot">
+            <field name="floor">1</field>
+            <field name="spot_number">17</field>
+            <field name="position_x">2</field>
+            <field name="position_y">4</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_1_18" model="parking.spot">
+            <field name="floor">1</field>
+            <field name="spot_number">18</field>
+            <field name="position_x">3</field>
+            <field name="position_y">4</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_1_19" model="parking.spot">
+            <field name="floor">1</field>
+            <field name="spot_number">19</field>
+            <field name="position_x">4</field>
+            <field name="position_y">4</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_1_20" model="parking.spot">
+            <field name="floor">1</field>
+            <field name="spot_number">20</field>
+            <field name="position_x">5</field>
+            <field name="position_y">4</field>
+            <field name="state">available</field>
+        </record>
+
+        <!-- PISO 2 - 20 espacios -->
+        <record id="parking_spot_2_01" model="parking.spot">
+            <field name="floor">2</field>
+            <field name="spot_number">1</field>
+            <field name="position_x">1</field>
+            <field name="position_y">1</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_2_02" model="parking.spot">
+            <field name="floor">2</field>
+            <field name="spot_number">2</field>
+            <field name="position_x">2</field>
+            <field name="position_y">1</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_2_03" model="parking.spot">
+            <field name="floor">2</field>
+            <field name="spot_number">3</field>
+            <field name="position_x">3</field>
+            <field name="position_y">1</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_2_04" model="parking.spot">
+            <field name="floor">2</field>
+            <field name="spot_number">4</field>
+            <field name="position_x">4</field>
+            <field name="position_y">1</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_2_05" model="parking.spot">
+            <field name="floor">2</field>
+            <field name="spot_number">5</field>
+            <field name="position_x">5</field>
+            <field name="position_y">1</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_2_06" model="parking.spot">
+            <field name="floor">2</field>
+            <field name="spot_number">6</field>
+            <field name="position_x">1</field>
+            <field name="position_y">2</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_2_07" model="parking.spot">
+            <field name="floor">2</field>
+            <field name="spot_number">7</field>
+            <field name="position_x">2</field>
+            <field name="position_y">2</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_2_08" model="parking.spot">
+            <field name="floor">2</field>
+            <field name="spot_number">8</field>
+            <field name="position_x">3</field>
+            <field name="position_y">2</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_2_09" model="parking.spot">
+            <field name="floor">2</field>
+            <field name="spot_number">9</field>
+            <field name="position_x">4</field>
+            <field name="position_y">2</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_2_10" model="parking.spot">
+            <field name="floor">2</field>
+            <field name="spot_number">10</field>
+            <field name="position_x">5</field>
+            <field name="position_y">2</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_2_11" model="parking.spot">
+            <field name="floor">2</field>
+            <field name="spot_number">11</field>
+            <field name="position_x">1</field>
+            <field name="position_y">3</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_2_12" model="parking.spot">
+            <field name="floor">2</field>
+            <field name="spot_number">12</field>
+            <field name="position_x">2</field>
+            <field name="position_y">3</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_2_13" model="parking.spot">
+            <field name="floor">2</field>
+            <field name="spot_number">13</field>
+            <field name="position_x">3</field>
+            <field name="position_y">3</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_2_14" model="parking.spot">
+            <field name="floor">2</field>
+            <field name="spot_number">14</field>
+            <field name="position_x">4</field>
+            <field name="position_y">3</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_2_15" model="parking.spot">
+            <field name="floor">2</field>
+            <field name="spot_number">15</field>
+            <field name="position_x">5</field>
+            <field name="position_y">3</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_2_16" model="parking.spot">
+            <field name="floor">2</field>
+            <field name="spot_number">16</field>
+            <field name="position_x">1</field>
+            <field name="position_y">4</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_2_17" model="parking.spot">
+            <field name="floor">2</field>
+            <field name="spot_number">17</field>
+            <field name="position_x">2</field>
+            <field name="position_y">4</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_2_18" model="parking.spot">
+            <field name="floor">2</field>
+            <field name="spot_number">18</field>
+            <field name="position_x">3</field>
+            <field name="position_y">4</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_2_19" model="parking.spot">
+            <field name="floor">2</field>
+            <field name="spot_number">19</field>
+            <field name="position_x">4</field>
+            <field name="position_y">4</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_2_20" model="parking.spot">
+            <field name="floor">2</field>
+            <field name="spot_number">20</field>
+            <field name="position_x">5</field>
+            <field name="position_y">4</field>
+            <field name="state">available</field>
+        </record>
+
+        <!-- PISO 3 - 20 espacios -->
+        <record id="parking_spot_3_01" model="parking.spot">
+            <field name="floor">3</field>
+            <field name="spot_number">1</field>
+            <field name="position_x">1</field>
+            <field name="position_y">1</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_3_02" model="parking.spot">
+            <field name="floor">3</field>
+            <field name="spot_number">2</field>
+            <field name="position_x">2</field>
+            <field name="position_y">1</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_3_03" model="parking.spot">
+            <field name="floor">3</field>
+            <field name="spot_number">3</field>
+            <field name="position_x">3</field>
+            <field name="position_y">1</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_3_04" model="parking.spot">
+            <field name="floor">3</field>
+            <field name="spot_number">4</field>
+            <field name="position_x">4</field>
+            <field name="position_y">1</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_3_05" model="parking.spot">
+            <field name="floor">3</field>
+            <field name="spot_number">5</field>
+            <field name="position_x">5</field>
+            <field name="position_y">1</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_3_06" model="parking.spot">
+            <field name="floor">3</field>
+            <field name="spot_number">6</field>
+            <field name="position_x">1</field>
+            <field name="position_y">2</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_3_07" model="parking.spot">
+            <field name="floor">3</field>
+            <field name="spot_number">7</field>
+            <field name="position_x">2</field>
+            <field name="position_y">2</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_3_08" model="parking.spot">
+            <field name="floor">3</field>
+            <field name="spot_number">8</field>
+            <field name="position_x">3</field>
+            <field name="position_y">2</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_3_09" model="parking.spot">
+            <field name="floor">3</field>
+            <field name="spot_number">9</field>
+            <field name="position_x">4</field>
+            <field name="position_y">2</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_3_10" model="parking.spot">
+            <field name="floor">3</field>
+            <field name="spot_number">10</field>
+            <field name="position_x">5</field>
+            <field name="position_y">2</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_3_11" model="parking.spot">
+            <field name="floor">3</field>
+            <field name="spot_number">11</field>
+            <field name="position_x">1</field>
+            <field name="position_y">3</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_3_12" model="parking.spot">
+            <field name="floor">3</field>
+            <field name="spot_number">12</field>
+            <field name="position_x">2</field>
+            <field name="position_y">3</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_3_13" model="parking.spot">
+            <field name="floor">3</field>
+            <field name="spot_number">13</field>
+            <field name="position_x">3</field>
+            <field name="position_y">3</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_3_14" model="parking.spot">
+            <field name="floor">3</field>
+            <field name="spot_number">14</field>
+            <field name="position_x">4</field>
+            <field name="position_y">3</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_3_15" model="parking.spot">
+            <field name="floor">3</field>
+            <field name="spot_number">15</field>
+            <field name="position_x">5</field>
+            <field name="position_y">3</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_3_16" model="parking.spot">
+            <field name="floor">3</field>
+            <field name="spot_number">16</field>
+            <field name="position_x">1</field>
+            <field name="position_y">4</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_3_17" model="parking.spot">
+            <field name="floor">3</field>
+            <field name="spot_number">17</field>
+            <field name="position_x">2</field>
+            <field name="position_y">4</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_3_18" model="parking.spot">
+            <field name="floor">3</field>
+            <field name="spot_number">18</field>
+            <field name="position_x">3</field>
+            <field name="position_y">4</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_3_19" model="parking.spot">
+            <field name="floor">3</field>
+            <field name="spot_number">19</field>
+            <field name="position_x">4</field>
+            <field name="position_y">4</field>
+            <field name="state">available</field>
+        </record>
+        <record id="parking_spot_3_20" model="parking.spot">
+            <field name="floor">3</field>
+            <field name="spot_number">20</field>
+            <field name="position_x">5</field>
+            <field name="position_y">4</field>
+            <field name="state">available</field>
+        </record>
+
+    </data>
+</odoo>

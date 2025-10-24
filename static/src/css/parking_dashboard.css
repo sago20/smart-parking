@@ -1,0 +1,243 @@
+/* Smart Parking Dashboard Styles */
+
+.o_parking_dashboard {
+    padding: 20px;
+    background-color: #f8f9fa;
+}
+
+.o_parking_dashboard h1 {
+    color: #2c3e50;
+    font-weight: bold;
+}
+
+/* Cards de resumen */
+.o_parking_dashboard .card {
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.o_parking_dashboard .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.o_parking_dashboard .card-body h2 {
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+/* Sección de pisos */
+.parking_floor_section {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.parking_floor_section h3 {
+    color: #2c3e50;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 10px;
+}
+
+/* Grid de espacios de parqueo */
+.parking_floor_grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    padding: 20px;
+    background: #ecf0f1;
+    border-radius: 8px;
+}
+
+/* Espacio de parqueo individual */
+.parking_spot {
+    position: relative;
+    aspect-ratio: 1 / 1.2;
+    background: #fff;
+    border: 3px solid #bdc3c7;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.parking_spot:hover {
+    transform: scale(1.05);
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Estados de los espacios */
+.parking_spot.available {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    border-color: #28a745;
+}
+
+.parking_spot.occupied {
+    background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+    border-color: #dc3545;
+}
+
+.parking_spot.maintenance {
+    background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+    border-color: #ffc107;
+}
+
+/* Icono del carro */
+.parking_spot .car_icon {
+    font-size: 3rem;
+    margin-bottom: 8px;
+}
+
+.parking_spot.available .car_icon {
+    color: #28a745;
+}
+
+.parking_spot.occupied .car_icon {
+    color: #dc3545;
+}
+
+.parking_spot.maintenance .car_icon {
+    color: #ffc107;
+}
+
+/* Número del espacio */
+.parking_spot .spot_number {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 4px;
+}
+
+/* Estado del espacio */
+.parking_spot .spot_state {
+    font-size: 0.85rem;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.parking_spot.available .spot_state {
+    background: #28a745;
+    color: white;
+}
+
+.parking_spot.occupied .spot_state {
+    background: #dc3545;
+    color: white;
+}
+
+.parking_spot.maintenance .spot_state {
+    background: #ffc107;
+    color: #2c3e50;
+}
+
+/* Información adicional en hover */
+.parking_spot .spot_info {
+    position: absolute;
+    bottom: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    z-index: 100;
+}
+
+.parking_spot:hover .spot_info {
+    opacity: 1;
+}
+
+.parking_spot .spot_info::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 8px solid rgba(0, 0, 0, 0.9);
+}
+
+/* Tabla de vehículos */
+#vehicles_table {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#vehicles_table thead {
+    background: #2c3e50;
+    color: white;
+}
+
+#vehicles_table tbody tr {
+    transition: background-color 0.2s;
+}
+
+#vehicles_table tbody tr:hover {
+    background-color: #e9ecef;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .parking_floor_grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    .parking_floor_grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+
+    .parking_spot .car_icon {
+        font-size: 2rem;
+    }
+
+    .parking_spot .spot_number {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .parking_floor_grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+}
+
+/* Animación de carga */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.loading {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Badges */
+.badge {
+    font-size: 0.9rem;
+    padding: 6px 12px;
+}

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Acción de servidor para inicializar datos demo -->
+    <record id="action_server_initialize_demo" model="ir.actions.server">
+        <field name="name">Inicializar Datos Demo</field>
+        <field name="model_id" ref="model_parking_spot"/>
+        <field name="state">code</field>
+        <field name="code">
+model.initialize_demo_data()
+action = {
+    'type': 'ir.actions.client',
+    'tag': 'display_notification',
+    'params': {
+        'title': 'Datos Inicializados',
+        'message': '60 espacios creados con ~40% de ocupación. Ve al Dashboard para verlos.',
+        'type': 'success',
+        'sticky': False,
+    }
+}
+        </field>
+    </record>
+
+    <!-- Acción de servidor para simular sensores -->
+    <record id="action_server_simulate_sensors" model="ir.actions.server">
+        <field name="name">Simular Sensores</field>
+        <field name="model_id" ref="model_parking_spot"/>
+        <field name="state">code</field>
+        <field name="code">
+model.simulate_all_sensors()
+action = {
+    'type': 'ir.actions.client',
+    'tag': 'display_notification',
+    'params': {
+        'title': 'Simulación Completada',
+        'message': 'Los estados de los espacios han cambiado. Ve al Dashboard para ver los cambios.',
+        'type': 'success',
+        'sticky': False,
+    }
+}
+        </field>
+    </record>
+
+</odoo>

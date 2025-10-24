@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Vista de lista de espacios de estacionamiento -->
+    <record id="view_parking_spot_tree" model="ir.ui.view">
+        <field name="name">parking.spot.tree</field>
+        <field name="model">parking.spot</field>
+        <field name="arch" type="xml">
+            <tree string="Espacios de Estacionamiento" decoration-success="state=='available'" decoration-danger="state=='occupied'" decoration-warning="state=='maintenance'">
+                <field name="name"/>
+                <field name="floor"/>
+                <field name="spot_number"/>
+                <field name="state" widget="badge" decoration-success="state=='available'" decoration-danger="state=='occupied'" decoration-warning="state=='maintenance'"/>
+                <field name="sensor_id"/>
+                <field name="last_sensor_update"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vista de formulario de espacios de estacionamiento -->
+    <record id="view_parking_spot_form" model="ir.ui.view">
+        <field name="name">parking.spot.form</field>
+        <field name="model">parking.spot</field>
+        <field name="arch" type="xml">
+            <form string="Espacio de Estacionamiento">
+                <header>
+                    <button name="action_simulate_sensor_change" string="Simular Cambio de Sensor" type="object" class="oe_highlight"/>
+                    <field name="state" widget="statusbar" statusbar_visible="available,occupied,maintenance"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Información del Espacio">
+                            <field name="floor"/>
+                            <field name="spot_number"/>
+                            <field name="is_occupied" widget="boolean_toggle"/>
+                        </group>
+                        <group string="Sensor">
+                            <field name="sensor_id" readonly="1"/>
+                            <field name="last_sensor_update"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Posición en el Plano 2D">
+                            <field name="position_x"/>
+                            <field name="position_y"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Vehículo Actual">
+                            <field name="current_vehicle_id" readonly="1">
+                                <tree>
+                                    <field name="license_plate"/>
+                                    <field name="entry_time"/>
+                                    <field name="parked_duration"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista Kanban de espacios -->
+    <record id="view_parking_spot_kanban" model="ir.ui.view">
+        <field name="name">parking.spot.kanban</field>
+        <field name="model">parking.spot</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <field name="name"/>
+                <field name="floor"/>
+                <field name="spot_number"/>
+                <field name="state"/>
+                <field name="sensor_id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_card oe_kanban_global_click #{record.state.raw_value == 'available' ? 'oe_kanban_color_10' : record.state.raw_value == 'occupied' ? 'oe_kanban_color_2' : 'oe_kanban_color_3'}">
+                            <div class="o_kanban_card_header">
+                                <div class="o_kanban_card_header_title">
+                                    <div class="o_primary"><strong><field name="name"/></strong></div>
+                                    <div class="o_secondary"><field name="sensor_id"/></div>
+                                </div>
+                            </div>
+                            <div class="o_kanban_card_content">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <span class="badge badge-pill" t-att-class="record.state.raw_value == 'available' ? 'badge-success' : record.state.raw_value == 'occupied' ? 'badge-danger' : 'badge-warning'">
+                                            <field name="state"/>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Acción de ventana -->
+    <record id="action_parking_spot" model="ir.actions.act_window">
+        <field name="name">Espacios de Estacionamiento</field>
+        <field name="res_model">parking.spot</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crear un nuevo espacio de estacionamiento
+            </p>
+        </field>
+    </record>
+
+</odoo>
